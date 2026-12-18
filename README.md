@@ -2,6 +2,8 @@
 
 Plan, architecture and progress tracker: https://claude.ai/artifact/K89EnrjgLbBdrEKWyWiJ9T
 
+**Start here:** [ROADMAP.md](ROADMAP.md) (what you're building, all phases) · [PROGRESS.md](PROGRESS.md) (where you stand)
+
 **New here?**
 1. [GETTING-STARTED.md](GETTING-STARTED.md): one-time setup, running the tests, git tags.
 2. [docs/phase-1/PHASE-1-GUIDE.md](docs/phase-1/PHASE-1-GUIDE.md): what Phase 1 teaches, week by week, and how to work through it.

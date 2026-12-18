@@ -51,6 +51,76 @@ ai_learning/
 
 First-time setup (Node, Python, Ollama, models) is in `GETTING-STARTED.md` at the top of the folder.
 
+## How to run your app
+
+### Models to install (once)
+
+| Model | Used from | Install | What it does |
+| --- | --- | --- | --- |
+| `qwen2.5:3b` | v0.1 | `ollama pull qwen2.5:3b` | Chat model that writes the replies |
+| `bge-m3` | v0.3 | `ollama pull bge-m3` | Embedding model that turns text into vectors |
+
+Check with `ollama list`. If you already use another small Qwen, that's fine: put its exact name in `CHAT_MODEL`.
+
+### The two Ollama APIs your service calls
+
+Try these by hand first, so you know exactly what your code must send and read.
+
+**Chat** (used from v0.1): `POST http://localhost:11434/api/chat`
+```
+curl -s http://localhost:11434/api/chat -d '{
+  "model": "qwen2.5:3b",
+  "messages": [{ "role": "user", "content": "Where is my parcel?" }],
+  "stream": false
+}'
+```
+Response (the fields you need):
+```
+{ "model": "qwen2.5:3b",
+  "message": { "role": "assistant", "content": "..." },   <- your reply (v0.1)
+  "prompt_eval_count": 31,                                <- prompt tokens (v0.2)
+  "eval_count": 54,                                       <- reply tokens (v0.2)
+  "total_duration": 1234567890, "done": true }            <- nanoseconds
+```
+From v0.5 you also send `"options": { "temperature": 0.7, "top_p": 0.9, "top_k": 40, "seed": 1 }`.
+
+**Embeddings** (used from v0.3): `POST http://localhost:11434/api/embed`
+```
+curl -s http://localhost:11434/api/embed -d '{ "model": "bge-m3", "input": "refund policy" }'
+```
+Response: `{ "model": "bge-m3", "embeddings": [[0.012, -0.034, ...]] }`. Note that it's a list of vectors, one for each input.
+
+### Start everything (three terminals)
+
+**Terminal 1: Ollama.** Leave it running.
+```
+ollama serve                 # skip if the Ollama app is already running in the menu bar
+```
+
+**Terminal 2: your service.**
+```
+cd ~/codebase/ai_learning/shopassist/apps/api
+npm install
+export OLLAMA_URL=http://localhost:11434
+export CHAT_MODEL=qwen2.5:3b
+export EMBED_MODEL=bge-m3                                                        # from v0.3
+export CATALOGUE_PATH=../../shopassist-phase1-tests/fixtures/catalogue.json     # from v0.3
+npm run dev                  # the script you define in v0.1, e.g. "tsx watch src/server.ts"
+```
+You choose the variable names and the `dev` script in v0.1. Write them in `apps/api/README.md` so the review can run your app the same way.
+
+**Terminal 3: try your API, then run the tests.** Each week below lists the exact calls and the response you should see.
+```
+cd ~/codebase/ai_learning/shopassist/shopassist-phase1-tests
+npm run verify -- v0.1
+```
+
+**Python labs** don't need the service:
+```
+cd ~/codebase/ai_learning/shopassist/lab
+python3 -c "from bpe import train; print(train('aaabdaaabac', 3))"
+```
+
 ## Your week
 
 | Day | Time | What |
@@ -73,6 +143,18 @@ First-time setup (Node, Python, Ollama, models) is in `GETTING-STARTED.md` at th
 
 **Also this week (Phase 0):** write 30 realistic customer questions in `shopassist/golden-set.md` (orders, delivery, returns, refunds). They become your test set in Phase 2.
 
+**Run it:** start Ollama and your service, then:
+```
+curl -s localhost:3000/health
+# expect: {"status":"ok"}
+
+curl -s -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"message":"What is 7 + 5? Reply with the number only."}'
+# expect: {"reply":"12","model":"qwen2.5:3b"}
+
+curl -s -i -X POST localhost:3000/chat -H 'content-type: application/json' -d '{}'
+# expect: HTTP 400 and {"error":"..."}
+```
+
 **Details:** `submissions/phase-1/v0.1/PROBLEM.md` · **Tests:** `npm run verify -- v0.1`
 
 ## Week 2 · v0.2 Token meter
@@ -84,6 +166,15 @@ First-time setup (Node, Python, Ollama, models) is in `GETTING-STARTED.md` at th
 
 **Build:** add `usage { promptTokens, completionTokens, totalTokens }` and `latencyMs` to every `/chat` reply, using Ollama's real counts.
 **Lab:** `shopassist/lab/bpe.py`, a tiny BPE tokenizer with `train`, `encode` and `decode`.
+
+**Run it:**
+```
+curl -s -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"message":"Where is my parcel?"}'
+# expect: {"reply":"...","model":"...","usage":{"promptTokens":31,"completionTokens":40,"totalTokens":71},"latencyMs":900}
+
+curl -s -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"message":"मेरा पार्सल कहाँ है?"}'
+# compare promptTokens with the English version
+```
 
 **Details:** `submissions/phase-1/v0.2/PROBLEM.md` · **Tests:** `npm run verify -- v0.2`
 
@@ -99,6 +190,18 @@ A result of 1 means the same direction, 0 means unrelated, and -1 means opposite
 
 **Build:** `POST /embed` returns a vector; `GET /similar?productId=&k=` ranks the 20 catalogue products with **your own** cosine function.
 **Lab:** `shopassist/lab/vectors.py`, with `dot`, `norm` and `cosine` in plain Python.
+
+**Run it:** pull `bge-m3` first, and set `EMBED_MODEL` and `CATALOGUE_PATH`.
+```
+curl -s -X POST localhost:3000/embed -H 'content-type: application/json' -d '{"text":"refund policy"}' | head -c 200
+# expect: {"embedding":[0.01,-0.03,...],"dimensions":1024}
+
+curl -s 'localhost:3000/similar?productId=P001&k=3'
+# expect: {"results":[{"id":"P002","score":0.8},...]}   running shoes near running shoes
+
+curl -s -i 'localhost:3000/similar?productId=NOPE&k=3'
+# expect: HTTP 404
+```
 
 **Details:** `submissions/phase-1/v0.3/PROBLEM.md` · **Tests:** `npm run verify -- v0.3`
 
@@ -117,6 +220,13 @@ Query-key scores say how much each token should listen to the others, softmax tu
 
 **Lab:** `shopassist/lab/attention.py`, with `softmax`, `causal_mask` and `attention` in NumPy. Then watch Karpathy's "Let's build GPT" up to self-attention and compare it with your code.
 
+**Run it** (no service needed):
+```
+cd ~/codebase/ai_learning/shopassist/lab
+python3 -c "import numpy as np; from attention import attention, causal_mask; Q=K=V=np.eye(3); print(attention(Q,K,V,causal_mask(3))[1].round(2))"
+# expect: a 3x3 grid with zeros above the diagonal and rows summing to 1
+```
+
 **Details:** `submissions/phase-1/v0.4/PROBLEM.md` · **Tests:** `npm run verify -- v0.4`
 
 ## Week 5 · v0.5 Decoding
@@ -131,6 +241,18 @@ Query-key scores say how much each token should listen to the others, softmax tu
 
 **Build:** `/chat` accepts `options { temperature, topP, topK, seed }`, validates them and echoes them back.
 **Lab:** `shopassist/lab/sampler.py`, with greedy, temperature, top-k, top-p and seeded sampling.
+
+**Run it:** send each call three times and compare.
+```
+curl -s -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"message":"Describe a delivery van in one sentence.","options":{"temperature":0,"seed":42}}'
+# expect: the same reply every time, plus "options":{"temperature":0,"seed":42}
+
+curl -s -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"message":"Describe a delivery van in one sentence.","options":{"temperature":1.5}}'
+# expect: a different reply each time
+
+curl -s -i -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"message":"hi","options":{"temperature":3}}'
+# expect: HTTP 400
+```
 
 **Details:** `submissions/phase-1/v0.5/PROBLEM.md` · **Tests:** `npm run verify -- v0.5`
 

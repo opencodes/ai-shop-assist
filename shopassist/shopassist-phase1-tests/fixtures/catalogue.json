@@ -1,0 +1,22 @@
+[
+  {"id": "P001", "name": "Stride Runner 3 running shoes", "description": "Lightweight road running shoes with cushioned foam sole for daily jogging and marathon training."},
+  {"id": "P002", "name": "TrailGrip trail running shoes", "description": "Running shoes with deep lugs and waterproof upper for off-road trail runs."},
+  {"id": "P003", "name": "Velocity racing flats", "description": "Minimal racing shoes for runners chasing a personal best on race day."},
+  {"id": "P004", "name": "Classic leather office shoes", "description": "Polished formal leather shoes for business wear."},
+  {"id": "P005", "name": "Merino crew socks, 3 pack", "description": "Soft wool socks that keep feet warm and dry."},
+  {"id": "P006", "name": "Noise-cancelling headphones", "description": "Over-ear wireless headphones with active noise cancellation and 30 hour battery."},
+  {"id": "P007", "name": "Wireless earbuds", "description": "Compact Bluetooth earbuds with charging case, sweat resistant."},
+  {"id": "P008", "name": "4K smart TV, 55 inch", "description": "Ultra HD television with streaming apps and HDR."},
+  {"id": "P009", "name": "Laptop stand", "description": "Adjustable aluminium stand that raises a laptop to eye level."},
+  {"id": "P010", "name": "Electric kettle 1.7 L", "description": "Stainless steel kettle that boils water fast, with auto shut-off."},
+  {"id": "P011", "name": "Glass tea kettle with temperature control", "description": "Electric kettle for boiling water at set temperatures for green or black tea."},
+  {"id": "P012", "name": "Espresso machine", "description": "Pump espresso coffee maker with milk frother."},
+  {"id": "P013", "name": "Non-stick frying pan", "description": "28 cm pan for cooking eggs and pancakes."},
+  {"id": "P014", "name": "Yoga mat", "description": "Thick grippy mat for yoga and floor exercise."},
+  {"id": "P015", "name": "Adjustable dumbbells", "description": "Pair of dumbbells from 2 to 24 kg for strength training at home."},
+  {"id": "P016", "name": "Children's picture book", "description": "Illustrated bedtime story for ages 3 to 6."},
+  {"id": "P017", "name": "Ballpoint pens, 10 pack", "description": "Blue ink pens for office and school."},
+  {"id": "P018", "name": "Travel backpack 40 L", "description": "Carry-on backpack with laptop sleeve for weekend trips."},
+  {"id": "P019", "name": "Rain jacket", "description": "Waterproof breathable jacket with hood."},
+  {"id": "P020", "name": "Phone charger 65 W USB-C", "description": "Fast charger for phones and laptops."}
+]

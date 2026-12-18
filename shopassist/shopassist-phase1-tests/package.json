@@ -1,0 +1,11 @@
+{
+  "name": "shopassist-acceptance-phase1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  }
+}

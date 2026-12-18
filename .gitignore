@@ -1,0 +1,32 @@
+# Dependencies and builds
+node_modules/
+dist/
+build/
+coverage/
+.vitest/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Model weights and large data
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+models/
+# OS and editor
+.DS_Store
+.idea/
+.vscode/
+*.log
+# Zipped copy of the test pack (the unzipped folder is tracked)
+docs/phase-1/shopassist-phase1-tests.zip

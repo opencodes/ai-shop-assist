@@ -14,6 +14,7 @@ Plan, architecture and progress tracker: https://claude.ai/artifact/K89EnrjgLbBd
 | `shopassist/lab/` | Python labs: bpe.py, vectors.py, attention.py, sampler.py. |
 | `shopassist/agents/`, `shopassist/mcp-servers/`, `shopassist/infra/` | Empty until Phases 3 to 5. |
 | `shopassist/shopassist-phase1-tests/` | Acceptance tests. Don't edit them. Run `npm install` once, then `npm run verify -- v0.1`. |
+| `submissions/phase-1/v0.x/PROBLEM.md` | The problem statement for each step: goal, requirements, constraints, tests. Read this first. |
 | `submissions/phase-1/v0.x/reflection.md` | Fill this in when a step passes, then tell Claude it is ready for review. |
 
 ## Each step

@@ -63,7 +63,7 @@ Only tag a step when its tests pass. If you need to fix a step after tagging, fi
 
 ## 2. The loop for every step (v0.1, v0.2, ...)
 
-1. **Read** the step's slides in `docs/phase-1/Phase1-How-LLMs-really-work.pptx` (concept slide, then build slide).
+1. **Read** the problem statement `submissions/phase-1/v0.x/PROBLEM.md`, then the matching slides in `docs/phase-1/Phase1-How-LLMs-really-work.pptx`.
 2. **Run the tests first.** They must fail before you write code:
    ```
    cd ~/codebase/ai_learning/shopassist/shopassist-phase1-tests

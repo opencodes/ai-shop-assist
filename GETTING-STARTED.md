@@ -6,13 +6,13 @@ This guide takes you from an empty folder to a reviewed step. Follow it for v0.1
 
 Install these on the Mac mini:
 
-| Tool | Version | Check with |
-| --- | --- | --- |
-| Node.js | 20 or newer | `node -v` |
-| Python | 3.11 or newer | `python3 --version` |
-| Ollama | latest | `ollama --version` |
-| Git | any | `git --version` |
-| Docker Desktop | optional in Phase 1; needed from Phase 2 (pgvector) | `docker --version` |
+| Tool           | Version                                             | Check with            |
+| -------------- | --------------------------------------------------- | --------------------- |
+| Node.js        | 20 or newer                                         | `node -v`           |
+| Python         | 3.11 or newer                                       | `python3 --version` |
+| Ollama         | latest                                              | `ollama --version`  |
+| Git            | any                                                 | `git --version`     |
+| Docker Desktop | optional in Phase 1; needed from Phase 2 (pgvector) | `docker --version`  |
 
 Pull the two models used in Phase 1:
 
@@ -37,13 +37,19 @@ npm install
 
 Git: the whole `ai_learning` folder is one repository on a single branch, `main`. There are no feature branches; every finished step is marked with a tag instead.
 
+To generate node express api
+
+```
+npx express-generator api .  --no-view
+```
+
 ## Git tags: how to jump to any step
 
-| Tag | Marks |
-| --- | --- |
-| `v0.0-start` | The starter structure, before any of your code |
+| Tag                   | Marks                                                              |
+| --------------------- | ------------------------------------------------------------------ |
+| `v0.0-start`        | The starter structure, before any of your code                     |
 | `v0.1` ... `v0.5` | Each Phase 1 step, once its tests pass and the review fixes are in |
-| `phase-1-gate` | The commit you defend at the Phase 1 gate |
+| `phase-1-gate`      | The commit you defend at the Phase 1 gate                          |
 
 ```
 git tag                          # list all tags
@@ -71,6 +77,7 @@ Only tag a step when its tests pass. If you need to fix a step after tagging, fi
    ```
    npm run verify -- v0.1
    ```
+
    Repeat until it ends with `All steps up to v0.1 pass`. Each run also re-checks all earlier steps.
 5. **Commit and tag:**
    ```
@@ -86,22 +93,22 @@ Reviews stay within Phase 1. Anything that belongs to a later phase is noted in 
 
 ## 3. Settings the tests use
 
-| Setting | Default | When to change it |
-| --- | --- | --- |
-| `SHOPASSIST_URL` | `http://localhost:3000` | Your service runs on another port |
-| `LAB_DIR` | `shopassist/lab` | Your lab files live elsewhere |
-| `CATALOGUE_PATH` (read by your service, from v0.3) | none | Point it at `shopassist-phase1-tests/fixtures/catalogue.json` |
+| Setting                                              | Default                   | When to change it                                               |
+| ---------------------------------------------------- | ------------------------- | --------------------------------------------------------------- |
+| `SHOPASSIST_URL`                                   | `http://localhost:3000` | Your service runs on another port                               |
+| `LAB_DIR`                                          | `shopassist/lab`        | Your lab files live elsewhere                                   |
+| `CATALOGUE_PATH` (read by your service, from v0.3) | none                      | Point it at `shopassist-phase1-tests/fixtures/catalogue.json` |
 
 Example: `SHOPASSIST_URL=http://localhost:4000 npm run verify -- v0.2`
 
 ## 4. When something goes wrong
 
-| Symptom | Likely cause |
-| --- | --- |
-| `fetch failed` or `ECONNREFUSED` in every service test | Your service isn't running, or it's on another port |
-| Chat tests time out | Ollama isn't running (`ollama serve`) or the model isn't pulled |
-| Python tests: `ModuleNotFoundError: bpe` | The file isn't in `shopassist/lab/`, or its name is wrong |
-| A test that uses the model fails once, then passes | Model output varies; run it again. If it keeps failing, that's a finding for your review |
+| Symptom                                                    | Likely cause                                                                             |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `fetch failed` or `ECONNREFUSED` in every service test | Your service isn't running, or it's on another port                                      |
+| Chat tests time out                                        | Ollama isn't running (`ollama serve`) or the model isn't pulled                        |
+| Python tests: `ModuleNotFoundError: bpe`                 | The file isn't in `shopassist/lab/`, or its name is wrong                              |
+| A test that uses the model fails once, then passes         | Model output varies; run it again. If it keeps failing, that's a finding for your review |
 
 ## 5. Weekly rhythm
 

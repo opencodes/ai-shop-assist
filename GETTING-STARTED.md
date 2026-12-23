@@ -58,7 +58,7 @@ Every phase now has a full learning and development plan: weekly goals, concepts
 
 | Phase | Weeks · steps | Learning plan | Problem statements and tests |
 | --- | --- | --- | --- |
-| 0 Foundation | Week 1 | [docs/phase-0/PHASE-0-GUIDE.md](docs/phase-0/PHASE-0-GUIDE.md) | Done alongside v0.1 |
+| 0 Foundation | Week 1 | [docs/phase-0/PHASE-0-GUIDE.md](docs/phase-0/PHASE-0-GUIDE.md) · journey slides (start here): [docs/phase-0/ShopAssist-Journey-Phase0.pptx](docs/phase-0/ShopAssist-Journey-Phase0.pptx) | Done alongside v0.1 |
 | 1 How LLMs work | 1 to 5 · v0.1 to v0.5 | [docs/phase-1/PHASE-1-GUIDE.md](docs/phase-1/PHASE-1-GUIDE.md) | Released (above) |
 | 2 RAG | 6 to 9 · v0.6 to v0.9 | [docs/phase-2/PHASE-2-GUIDE.md](docs/phase-2/PHASE-2-GUIDE.md) | After the Phase 1 gate |
 | 3 Agents and MCP | 10 to 13 · v0.10 to v0.13 | [docs/phase-3/PHASE-3-GUIDE.md](docs/phase-3/PHASE-3-GUIDE.md) | After the Phase 2 gate |

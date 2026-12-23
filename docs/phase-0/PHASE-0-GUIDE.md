@@ -1,5 +1,7 @@
 # Phase 0 guide: Foundation
 
+**Start with the slides:** [ShopAssist-Journey-Phase0.pptx](ShopAssist-Journey-Phase0.pptx) tells the whole journey in simple English, one slide per phase with a diagram of the product growing.
+
 **Week 1 (runs alongside v0.1) · About 3 extra hours · No tag of its own: it is part of `v0.1`**
 
 Phase 0 gets your workbench ready and records where you start, so every later improvement can be measured against a real number.

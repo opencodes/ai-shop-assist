@@ -40,7 +40,7 @@ TypeScript/Node for the service, agents and MCP servers. Python for the labs, ev
 3. Each step gets a review, scoped to the current phase only, plus a gap checklist. A step closes when the gaps are fixed and the review questions are answered.
 4. Earlier tests keep running, so nothing silently breaks.
 5. A phase ends with a mastery gate. There is no next phase until the gate is passed. A failed gate repeats the weakest week, not the whole phase.
-6. Each phase gets its folder `docs/phase-N/` (guide plus slides) and `submissions/phase-N/v0.x/` (PROBLEM.md plus reflection.md), produced when the phase starts.
+6. Every phase has a learning plan in `docs/phase-N/PHASE-N-GUIDE.md`, written up front. Slides, `submissions/phase-N/v0.x/` (PROBLEM.md plus reflection.md) and tests are produced when the phase starts.
 7. Budget: about 10 hours a week (1 to 1.5 h on weekdays, 3 to 4 h at weekends).
 
 ## 3. How the phases hand over: input, build, output
@@ -135,3 +135,4 @@ Repo, tools, models, and a golden set of 30 real support questions written by yo
 
 ## Change log
 - 2026-12-18: Roadmap created. Phase 1 material released.
+- 2026-12-23: Full learning and development plans written for all phases (0 to 6), consistent with the step tables above. Phase 1 guide gained day-by-day tables, gate scoring and milestones. Rule 6 updated: guides up front; problem statements, slides and tests still per phase.

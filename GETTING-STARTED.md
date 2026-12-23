@@ -51,11 +51,20 @@ Phase material: [Phase 1 guide](docs/phase-1/PHASE-1-GUIDE.md) (read first) · [
 | `shopassist/golden-set.md` | Your 30 support questions (Phase 0, week 1) |
 | `shopassist/agents/`, `mcp-servers/`, `infra/` | Empty until Phases 3 to 5 |
 
-### Later phases
+### All phases: learning plans
 | Folder | Status |
 | --- | --- |
-| `docs/phase-0/` | Phase 0 setup is folded into week 1 (see v0.1) |
-| `docs/phase-2/` to `docs/phase-6/` | Empty until you pass each gate; files will be added here and listed in this index |
+Every phase now has a full learning and development plan: weekly goals, concepts, a day-by-day table, the build step, lab, quiz topics, exam (gate) and milestones. Problem statements and tests for each step are still released when that phase starts.
+
+| Phase | Weeks · steps | Learning plan | Problem statements and tests |
+| --- | --- | --- | --- |
+| 0 Foundation | Week 1 | [docs/phase-0/PHASE-0-GUIDE.md](docs/phase-0/PHASE-0-GUIDE.md) | Done alongside v0.1 |
+| 1 How LLMs work | 1 to 5 · v0.1 to v0.5 | [docs/phase-1/PHASE-1-GUIDE.md](docs/phase-1/PHASE-1-GUIDE.md) | Released (above) |
+| 2 RAG | 6 to 9 · v0.6 to v0.9 | [docs/phase-2/PHASE-2-GUIDE.md](docs/phase-2/PHASE-2-GUIDE.md) | After the Phase 1 gate |
+| 3 Agents and MCP | 10 to 13 · v0.10 to v0.13 | [docs/phase-3/PHASE-3-GUIDE.md](docs/phase-3/PHASE-3-GUIDE.md) | After the Phase 2 gate |
+| 4 AI security | 14 to 17 · v0.14 to v0.17 | [docs/phase-4/PHASE-4-GUIDE.md](docs/phase-4/PHASE-4-GUIDE.md) | After the Phase 3 gate |
+| 5 Infra and LLMOps | 18 to 21 · v0.18 to v0.21 | [docs/phase-5/PHASE-5-GUIDE.md](docs/phase-5/PHASE-5-GUIDE.md) | After the Phase 4 gate |
+| 6 Enterprise | 22 to 24 · v0.22, v0.23, v1.0 | [docs/phase-6/PHASE-6-GUIDE.md](docs/phase-6/PHASE-6-GUIDE.md) | After the Phase 5 gate |
 
 ## How to work through each step
 

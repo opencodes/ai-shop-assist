@@ -133,6 +133,8 @@ python3 -c "from bpe import train; print(train('aaabdaaabac', 3))"
 | Sat | 3 h | Python lab, then fixes |
 | Sun | 1 h | Reflection, then submit for review |
 
+Each week below has its own day-by-day table that fills in this rhythm.
+
 ---
 
 ## Week 1 · v0.1 Hello service
@@ -155,6 +157,19 @@ curl -s -i -X POST localhost:3000/chat -H 'content-type: application/json' -d '{
 # expect: HTTP 400 and {"error":"..."}
 ```
 
+**Day by day**
+| Day | Activity |
+| --- | --- |
+| Mon | Phase 0 setup (PHASE-0-GUIDE Task 1); read the concept above; write 5 lines |
+| Tue | Scaffold `apps/api` (TypeScript, one HTTP framework or plain `node:http`); `GET /health` |
+| Wed | Maths: vectors by hand; call Ollama with curl and read the raw JSON |
+| Thu | `POST /chat` with validation and 502 on Ollama down; `npm run verify -- v0.1` |
+| Fri | Quiz: what a model API returns, stateless calls, why there's no search |
+| Sat | Golden set (30 questions) and baseline run (PHASE-0-GUIDE Tasks 2 and 3) |
+| Sun | Reflection; tag `v0.1`; submit |
+
+**Done when:** tests pass, golden set and baseline recorded, you can explain the request/response JSON without looking.
+
 **Details:** `submissions/phase-1/v0.1/PROBLEM.md` · **Tests:** `npm run verify -- v0.1`
 
 ## Week 2 · v0.2 Token meter
@@ -175,6 +190,19 @@ curl -s -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"me
 curl -s -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"message":"मेरा पार्सल कहाँ है?"}'
 # compare promptTokens with the English version
 ```
+
+**Day by day**
+| Day | Activity |
+| --- | --- |
+| Mon | Read the concept; watch the first 30 minutes of Karpathy's tokenizer video |
+| Tue | Add `usage` and `latencyMs` from Ollama's `prompt_eval_count`, `eval_count` and timings |
+| Wed | Maths: logs and probability |
+| Thu | Log usage per request; `npm run verify -- v0.2` |
+| Fri | Quiz: tokens vs words, context window, why output tokens cost more time |
+| Sat | Lab `bpe.py` (train, encode, decode); compare token counts for English, Hindi, JSON |
+| Sun | Reflection with your token table; tag `v0.2`; submit |
+
+**Done when:** tests pass and you can predict roughly how many tokens a sentence takes, and why Hindi costs more.
 
 **Details:** `submissions/phase-1/v0.2/PROBLEM.md` · **Tests:** `npm run verify -- v0.2`
 
@@ -203,6 +231,19 @@ curl -s -i 'localhost:3000/similar?productId=NOPE&k=3'
 # expect: HTTP 404
 ```
 
+**Day by day**
+| Day | Activity |
+| --- | --- |
+| Mon | Read the concept; pull `bge-m3` |
+| Tue | `POST /embed` |
+| Wed | Maths: cosine by hand for three pairs |
+| Thu | `GET /similar` with your own cosine over the catalogue; `npm run verify -- v0.3` |
+| Fri | Quiz: embeddings vs chat models, cosine vs distance, why direction matters |
+| Sat | Lab `vectors.py`; find 3 pairs where meaning beats spelling and 1 where embeddings fail |
+| Sun | Reflection; tag `v0.3`; submit |
+
+**Done when:** tests pass and you can compute cosine on paper and explain why "return my shoes" is near "send back an item".
+
 **Details:** `submissions/phase-1/v0.3/PROBLEM.md` · **Tests:** `npm run verify -- v0.3`
 
 ## Week 4 · v0.4 Attention (lab only)
@@ -226,6 +267,19 @@ cd ~/codebase/ai_learning/shopassist/lab
 python3 -c "import numpy as np; from attention import attention, causal_mask; Q=K=V=np.eye(3); print(attention(Q,K,V,causal_mask(3))[1].round(2))"
 # expect: a 3x3 grid with zeros above the diagonal and rows summing to 1
 ```
+
+**Day by day**
+| Day | Activity |
+| --- | --- |
+| Mon | Read the concept; 3Blue1Brown attention video |
+| Tue | Lab: `softmax` and `causal_mask` |
+| Wed | Maths: a 2×3 by 3×2 matrix product and softmax by hand |
+| Thu | Lab: `attention`; `npm run verify -- v0.4` |
+| Fri | Quiz: Q/K/V roles, why divide by √d, what the mask prevents |
+| Sat | Karpathy "Let's build GPT" up to self-attention; compare with your code; catch up on any review gaps from v0.1 to v0.3 |
+| Sun | Reflection; tag `v0.4`; submit |
+
+**Done when:** tests pass and you can draw attention for a 3-token sentence on paper.
 
 **Details:** `submissions/phase-1/v0.4/PROBLEM.md` · **Tests:** `npm run verify -- v0.4`
 
@@ -254,6 +308,19 @@ curl -s -i -X POST localhost:3000/chat -H 'content-type: application/json' -d '{
 # expect: HTTP 400
 ```
 
+**Day by day**
+| Day | Activity |
+| --- | --- |
+| Mon | Read the concept |
+| Tue | `options` on `/chat`, validated and passed to Ollama |
+| Wed | Maths: expected value and seeded randomness |
+| Thu | Echo options; `npm run verify -- v0.5` (runs v0.1 to v0.5) |
+| Fri | Quiz: greedy vs sampling, top-k vs top-p, what hallucination is |
+| Sat | Lab `sampler.py`; run 5 golden questions at temperature 0 and 1.5 and record made-up answers |
+| Sun | Reflection; tag `v0.5`; book the gate oral |
+
+**Done when:** tests pass and you can predict what temperature 0 and 1.5 will do to a reply.
+
 **Details:** `submissions/phase-1/v0.5/PROBLEM.md` · **Tests:** `npm run verify -- v0.5`
 
 ---
@@ -277,7 +344,18 @@ You move to Phase 2 only when:
 - you pass a 20-minute oral exam with no notes: walk "Where is my parcel?" from text to tokens, embeddings, attention and a sampled reply, predict what temperature 0 and 1.5 do, and explain in two sentences why the model doesn't search,
 - your ratings reach **LLM internals 3/5** (from 1) and **maths 3/5** (from 2).
 
+**How the oral is scored:** each of the five parts (tokens, embeddings, attention, decoding, "why it doesn't search") gets 0 to 2 points. Pass is 8 of 10, with no part at 0. A part below 2 gets one remedial drill and a short re-test.
+
 Tag the commit you defend as `phase-1-gate`.
+
+## Milestones
+
+- [ ] Week 1: `/chat` working; golden set and baseline recorded (`v0.1`)
+- [ ] Week 2: token meter; BPE lab (`v0.2`)
+- [ ] Week 3: embeddings and similar products; vectors lab (`v0.3`)
+- [ ] Week 4: attention lab (`v0.4`)
+- [ ] Week 5: decoding options; sampler lab (`v0.5`)
+- [ ] Gate oral passed; `phase-1-gate` tagged
 
 ## Resources
 

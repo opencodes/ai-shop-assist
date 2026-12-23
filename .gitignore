@@ -29,4 +29,3 @@ models/
 .vscode/
 *.log
 # Zipped copy of the test pack (the unzipped folder is tracked)
-docs/phase-1/shopassist-phase1-tests.zip

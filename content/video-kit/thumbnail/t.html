@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:AN;src:url(anton-latin-400-normal.woff2)}@font-face{font-family:M;font-weight:800;src:url(package/files/montserrat-latin-700-normal.woff2)}
+body{margin:0;font-family:M;font-weight:800}#s{position:relative;width:1280px;height:720px;overflow:hidden}#s>*{position:absolute}
+.an{font-family:AN;font-weight:400;font-style:italic;line-height:1.08;white-space:nowrap}
+.gr{background:linear-gradient(100deg,#0B5BD3,#8C52FF 55%,#E26BEA);-webkit-background-clip:text;color:transparent;padding:0 .3em 0 .02em}
+svg{overflow:visible}</style><div id=s></div><script src=eng.js></script><script>
+const logo=d=>d?`<div style="left:58px;top:48px;width:46px;height:48px;background:#fff"></div><img src="assets/image-1003-1.png" style="left:44px;top:34px;width:290px">`:`<img src="lcrop.png" style="left:34px;top:26px;width:310px;mix-blend-mode:multiply">`;
+const ep=(x,y,c,b)=>`<div style="left:${x}px;top:${y}px;background:${b};color:${c};font-size:27px;padding:10px 22px;border-radius:12px;letter-spacing:1px">SHOPASSIST · EP 1</div>`;
+const V={
+a(){const rays=[...Array(18)].map((_,i)=>`<path d="M0 0L1400 -90L1400 90z" transform="rotate(${i*20})" fill="#fff" opacity=".045"/>`).join('');
+return `<div style="inset:0;background:radial-gradient(circle at 930px 380px,#7a35ff,#2a1480 38%,#070a22 80%)"></div><svg style="left:930px;top:390px" width="1" height="1">${rays}</svg>`+logo(1)+
+`<div class="an" style="left:44px;top:118px;font-size:250px;color:#FFD83D;text-shadow:0 10px 0 #00000066">OOPS!</div><div class="an" style="left:50px;top:400px;font-size:96px;color:#fff">THE BOT WAS WRONG.</div><div class="an" style="left:50px;top:520px;font-size:112px;color:#fff;background:#E5262E;padding:4px 34px 8px 24px;transform:rotate(-2deg);border-radius:10px">THEY PAID.</div>`+
+robot(740,70,1.32,{mood:'worry'})+
+`<div style="left:960px;top:395px;width:262px;transform:rotate(9deg);background:#fff;color:#111;box-shadow:0 20px 50px #000a;text-align:center;padding:22px 0 26px;clip-path:polygon(0 0,100% 0,100% 95%,92% 100%,84% 95%,76% 100%,68% 95%,60% 100%,52% 95%,44% 100%,36% 95%,28% 100%,20% 95%,12% 100%,4% 95%,0 98%)"><div style="font-size:36px;letter-spacing:5px;color:#E5262E">BILL</div><div style="height:8px;background:#d6d9e6;margin:14px 28px"></div><div style="height:8px;background:#d6d9e6;margin:14px 70px 10px 28px"></div><div class="an" style="font-size:104px">$812</div></div>`},
+b(){return `<div style="inset:0;background:linear-gradient(120deg,#f7f8ff,#dfe3ff 60%,#ead9ff)"></div>`+logo(0)+
+`<div class="an" style="left:44px;top:122px;font-size:112px;color:#140b3a">A NEW CAR FOR</div><div class="an gr" style="left:30px;top:222px;font-size:372px;line-height:1.1">$1?</div>`+
+robot(840,50,1.08,{mood:'happy',wave:1})+`<svg style="left:640px;top:405px" width="600" height="290" viewBox="0 0 470 280"><g fill="#E5262E"><path d="M20 190q0 -60 60 -66l50 -70q14 -20 40 -20h110q26 0 42 22l44 66q54 6 64 60v40H20z"/><path d="M150 118l34 -50h44v50zM244 68h32l36 50h-68z" fill="#E8F0FB"/><g fill="#0B1230"><circle cx="110" cy="228" r="42"/><circle cx="330" cy="228" r="42"/></g><g fill="#A9B3CC"><circle cx="110" cy="228" r="18"/><circle cx="330" cy="228" r="18"/></g></g></svg>`+
+`<div style="left:620px;top:262px;background:#140b3a;color:#fff;font-size:58px;padding:20px 38px;border-radius:30px 30px 4px 30px;transform:rotate(-4deg)">“Deal!”</div>`+ep(44,640,'#fff','#8C52FF')}};
+s.innerHTML=V[location.hash.slice(1)]();s.querySelectorAll('.badge').forEach(e=>e.remove())</script>

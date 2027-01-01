@@ -55,10 +55,10 @@ First-time setup (Node, Python, Ollama, models) is in `GETTING-STARTED.md` at th
 
 ### Models to install (once)
 
-| Model | Used from | Install | What it does |
-| --- | --- | --- | --- |
-| `qwen2.5:3b` | v0.1 | `ollama pull qwen2.5:3b` | Chat model that writes the replies |
-| `bge-m3` | v0.3 | `ollama pull bge-m3` | Embedding model that turns text into vectors |
+| Model          | Used from | Install                    | What it does                                 |
+| -------------- | --------- | -------------------------- | -------------------------------------------- |
+| `qwen2.5:3b` | v0.1      | `ollama pull qwen2.5:3b` | Chat model that writes the replies           |
+| `bge-m3`     | v0.3      | `ollama pull bge-m3`     | Embedding model that turns text into vectors |
 
 Check with `ollama list`. If you already use another small Qwen, that's fine: put its exact name in `CHAT_MODEL`.
 
@@ -67,6 +67,7 @@ Check with `ollama list`. If you already use another small Qwen, that's fine: pu
 Try these by hand first, so you know exactly what your code must send and read.
 
 **Chat** (used from v0.1): `POST http://localhost:11434/api/chat`
+
 ```
 curl -s http://localhost:11434/api/chat -d '{
   "model": "qwen2.5:3b",
@@ -74,7 +75,9 @@ curl -s http://localhost:11434/api/chat -d '{
   "stream": false
 }'
 ```
+
 Response (the fields you need):
+
 ```
 { "model": "qwen2.5:3b",
   "message": { "role": "assistant", "content": "..." },   <- your reply (v0.1)
@@ -82,22 +85,27 @@ Response (the fields you need):
   "eval_count": 54,                                       <- reply tokens (v0.2)
   "total_duration": 1234567890, "done": true }            <- nanoseconds
 ```
+
 From v0.5 you also send `"options": { "temperature": 0.7, "top_p": 0.9, "top_k": 40, "seed": 1 }`.
 
 **Embeddings** (used from v0.3): `POST http://localhost:11434/api/embed`
+
 ```
 curl -s http://localhost:11434/api/embed -d '{ "model": "bge-m3", "input": "refund policy" }'
 ```
+
 Response: `{ "model": "bge-m3", "embeddings": [[0.012, -0.034, ...]] }`. Note that it's a list of vectors, one for each input.
 
 ### Start everything (three terminals)
 
 **Terminal 1: Ollama.** Leave it running.
+
 ```
 ollama serve                 # skip if the Ollama app is already running in the menu bar
 ```
 
 **Terminal 2: your service.**
+
 ```
 cd ~/codebase/ai_learning/shopassist/apps/api
 npm install
@@ -107,15 +115,18 @@ export EMBED_MODEL=bge-m3                                                       
 export CATALOGUE_PATH=../../shopassist-phase1-tests/fixtures/catalogue.json     # from v0.3
 npm run dev                  # the script you define in v0.1, e.g. "tsx watch src/server.ts"
 ```
+
 You choose the variable names and the `dev` script in v0.1. Write them in `apps/api/README.md` so the review can run your app the same way.
 
 **Terminal 3: try your API, then run the tests.** Each week below lists the exact calls and the response you should see.
+
 ```
 cd ~/codebase/ai_learning/shopassist/shopassist-phase1-tests
 npm run verify -- v0.1
 ```
 
 **Python labs** don't need the service:
+
 ```
 cd ~/codebase/ai_learning/shopassist/lab
 python3 -c "from bpe import train; print(train('aaabdaaabac', 3))"
@@ -123,15 +134,15 @@ python3 -c "from bpe import train; print(train('aaabdaaabac', 3))"
 
 ## Your week
 
-| Day | Time | What |
-| --- | --- | --- |
-| Mon | 1 h | Read the concept below; write 5 lines in your own words |
-| Tue | 1.5 h | Start building the step |
-| Wed | 1 h | Maths drill (see the table at the end) |
-| Thu | 1.5 h | Finish the step; run the tests |
-| Fri | 1 h | Quiz with Claude: 10 questions, one at a time |
-| Sat | 3 h | Python lab, then fixes |
-| Sun | 1 h | Reflection, then submit for review |
+| Day | Time  | What                                                    |
+| --- | ----- | ------------------------------------------------------- |
+| Mon | 1 h   | Read the concept below; write 5 lines in your own words |
+| Tue | 1.5 h | Start building the step                                 |
+| Wed | 1 h   | Maths drill (see the table at the end)                  |
+| Thu | 1.5 h | Finish the step; run the tests                          |
+| Fri | 1 h   | Quiz with Claude: 10 questions, one at a time           |
+| Sat | 3 h   | Python lab, then fixes                                  |
+| Sun | 1 h   | Reflection, then submit for review                      |
 
 Each week below has its own day-by-day table that fills in this rhythm.
 
@@ -146,6 +157,7 @@ Each week below has its own day-by-day table that fills in this rhythm.
 **Also this week (Phase 0):** write 30 realistic customer questions in `shopassist/golden-set.md` (orders, delivery, returns, refunds). They become your test set in Phase 2.
 
 **Run it:** start Ollama and your service, then:
+
 ```
 curl -s localhost:3000/health
 # expect: {"status":"ok"}
@@ -158,15 +170,16 @@ curl -s -i -X POST localhost:3000/chat -H 'content-type: application/json' -d '{
 ```
 
 **Day by day**
-| Day | Activity |
-| --- | --- |
-| Mon | Phase 0 setup (PHASE-0-GUIDE Task 1); read the concept above; write 5 lines |
+
+| Day | Activity                                                                                       |
+| --- | ---------------------------------------------------------------------------------------------- |
+| Mon | Phase 0 setup (PHASE-0-GUIDE Task 1); read the concept above; write 5 lines                    |
 | Tue | Scaffold `apps/api` (TypeScript, one HTTP framework or plain `node:http`); `GET /health` |
-| Wed | Maths: vectors by hand; call Ollama with curl and read the raw JSON |
-| Thu | `POST /chat` with validation and 502 on Ollama down; `npm run verify -- v0.1` |
-| Fri | Quiz: what a model API returns, stateless calls, why there's no search |
-| Sat | Golden set (30 questions) and baseline run (PHASE-0-GUIDE Tasks 2 and 3) |
-| Sun | Reflection; tag `v0.1`; submit |
+| Wed | Maths: vectors by hand; call Ollama with curl and read the raw JSON                            |
+| Thu | `POST /chat` with validation and 502 on Ollama down; `npm run verify -- v0.1`              |
+| Fri | Quiz: what a model API returns, stateless calls, why there's no search                         |
+| Sat | Golden set (30 questions) and baseline run (PHASE-0-GUIDE Tasks 2 and 3)                       |
+| Sun | Reflection; tag `v0.1`; submit                                                               |
 
 **Done when:** tests pass, golden set and baseline recorded, you can explain the request/response JSON without looking.
 
@@ -175,6 +188,7 @@ curl -s -i -X POST localhost:3000/chat -H 'content-type: application/json' -d '{
 ## Week 2 · v0.2 Token meter
 
 **Concept: tokens.** Models read tokens, not words. A tokenizer (usually byte-pair encoding) starts from characters and repeatedly merges the most frequent neighbouring pair, so common words become one token and rare words split into pieces. Three things follow from this:
+
 - **Context window:** prompt plus reply must fit in a fixed number of tokens.
 - **Cost and speed:** you pay and wait per token. The prompt is processed in parallel; the reply is generated one token at a time.
 - **Language:** Hindi, code and JSON often take more tokens per word than English.
@@ -183,6 +197,7 @@ curl -s -i -X POST localhost:3000/chat -H 'content-type: application/json' -d '{
 **Lab:** `shopassist/lab/bpe.py`, a tiny BPE tokenizer with `train`, `encode` and `decode`.
 
 **Run it:**
+
 ```
 curl -s -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"message":"Where is my parcel?"}'
 # expect: {"reply":"...","model":"...","usage":{"promptTokens":31,"completionTokens":40,"totalTokens":71},"latencyMs":900}
@@ -192,15 +207,16 @@ curl -s -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"me
 ```
 
 **Day by day**
-| Day | Activity |
-| --- | --- |
-| Mon | Read the concept; watch the first 30 minutes of Karpathy's tokenizer video |
+
+| Day | Activity                                                                                        |
+| --- | ----------------------------------------------------------------------------------------------- |
+| Mon | Read the concept; watch the first 30 minutes of Karpathy's tokenizer video                      |
 | Tue | Add `usage` and `latencyMs` from Ollama's `prompt_eval_count`, `eval_count` and timings |
-| Wed | Maths: logs and probability |
-| Thu | Log usage per request; `npm run verify -- v0.2` |
-| Fri | Quiz: tokens vs words, context window, why output tokens cost more time |
-| Sat | Lab `bpe.py` (train, encode, decode); compare token counts for English, Hindi, JSON |
-| Sun | Reflection with your token table; tag `v0.2`; submit |
+| Wed | Maths: logs and probability                                                                     |
+| Thu | Log usage per request; `npm run verify -- v0.2`                                               |
+| Fri | Quiz: tokens vs words, context window, why output tokens cost more time                         |
+| Sat | Lab `bpe.py` (train, encode, decode); compare token counts for English, Hindi, JSON           |
+| Sun | Reflection with your token table; tag `v0.2`; submit                                          |
 
 **Done when:** tests pass and you can predict roughly how many tokens a sentence takes, and why Hindi costs more.
 
@@ -220,6 +236,7 @@ A result of 1 means the same direction, 0 means unrelated, and -1 means opposite
 **Lab:** `shopassist/lab/vectors.py`, with `dot`, `norm` and `cosine` in plain Python.
 
 **Run it:** pull `bge-m3` first, and set `EMBED_MODEL` and `CATALOGUE_PATH`.
+
 ```
 curl -s -X POST localhost:3000/embed -H 'content-type: application/json' -d '{"text":"refund policy"}' | head -c 200
 # expect: {"embedding":[0.01,-0.03,...],"dimensions":1024}
@@ -232,15 +249,16 @@ curl -s -i 'localhost:3000/similar?productId=NOPE&k=3'
 ```
 
 **Day by day**
-| Day | Activity |
-| --- | --- |
-| Mon | Read the concept; pull `bge-m3` |
-| Tue | `POST /embed` |
-| Wed | Maths: cosine by hand for three pairs |
-| Thu | `GET /similar` with your own cosine over the catalogue; `npm run verify -- v0.3` |
-| Fri | Quiz: embeddings vs chat models, cosine vs distance, why direction matters |
+
+| Day | Activity                                                                                  |
+| --- | ----------------------------------------------------------------------------------------- |
+| Mon | Read the concept; pull `bge-m3`                                                         |
+| Tue | `POST /embed`                                                                           |
+| Wed | Maths: cosine by hand for three pairs                                                     |
+| Thu | `GET /similar` with your own cosine over the catalogue; `npm run verify -- v0.3`      |
+| Fri | Quiz: embeddings vs chat models, cosine vs distance, why direction matters                |
 | Sat | Lab `vectors.py`; find 3 pairs where meaning beats spelling and 1 where embeddings fail |
-| Sun | Reflection; tag `v0.3`; submit |
+| Sun | Reflection; tag `v0.3`; submit                                                          |
 
 **Done when:** tests pass and you can compute cosine on paper and explain why "return my shoes" is near "send back an item".
 
@@ -249,6 +267,7 @@ curl -s -i 'localhost:3000/similar?productId=NOPE&k=3'
 ## Week 4 · v0.4 Attention (lab only)
 
 **Concept: attention.** In "The parcel was late because **it** got lost", the model must work out that "it" means "parcel". Attention does this. Each token makes three vectors:
+
 - **Query:** what this token is looking for
 - **Key:** what each token offers
 - **Value:** the information it passes on
@@ -262,6 +281,7 @@ Query-key scores say how much each token should listen to the others, softmax tu
 **Lab:** `shopassist/lab/attention.py`, with `softmax`, `causal_mask` and `attention` in NumPy. Then watch Karpathy's "Let's build GPT" up to self-attention and compare it with your code.
 
 **Run it** (no service needed):
+
 ```
 cd ~/codebase/ai_learning/shopassist/lab
 python3 -c "import numpy as np; from attention import attention, causal_mask; Q=K=V=np.eye(3); print(attention(Q,K,V,causal_mask(3))[1].round(2))"
@@ -269,15 +289,16 @@ python3 -c "import numpy as np; from attention import attention, causal_mask; Q=
 ```
 
 **Day by day**
-| Day | Activity |
-| --- | --- |
-| Mon | Read the concept; 3Blue1Brown attention video |
-| Tue | Lab: `softmax` and `causal_mask` |
-| Wed | Maths: a 2×3 by 3×2 matrix product and softmax by hand |
-| Thu | Lab: `attention`; `npm run verify -- v0.4` |
-| Fri | Quiz: Q/K/V roles, why divide by √d, what the mask prevents |
+
+| Day | Activity                                                                                                               |
+| --- | ---------------------------------------------------------------------------------------------------------------------- |
+| Mon | Read the concept; 3Blue1Brown attention video                                                                          |
+| Tue | Lab: `softmax` and `causal_mask`                                                                                   |
+| Wed | Maths: a 2×3 by 3×2 matrix product and softmax by hand                                                               |
+| Thu | Lab: `attention`; `npm run verify -- v0.4`                                                                         |
+| Fri | Quiz: Q/K/V roles, why divide by √d, what the mask prevents                                                           |
 | Sat | Karpathy "Let's build GPT" up to self-attention; compare with your code; catch up on any review gaps from v0.1 to v0.3 |
-| Sun | Reflection; tag `v0.4`; submit |
+| Sun | Reflection; tag `v0.4`; submit                                                                                       |
 
 **Done when:** tests pass and you can draw attention for a 3-token sentence on paper.
 
@@ -286,6 +307,7 @@ python3 -c "import numpy as np; from attention import attention, causal_mask; Q=
 ## Week 5 · v0.5 Decoding
 
 **Concept: probabilities, then a choice.** At each step the model gives every possible next token a probability. For "Your order will arrive ___", that might be "tomorrow" 46%, "soon" 22%, "on" 14%, and so on. Decoding picks one:
+
 - **Greedy (temperature 0):** always the top token. Repeatable, but can be dull or loop.
 - **Temperature:** below 1 sharpens the odds; above 1 flattens them, giving more variety and more risk.
 - **Top-k / top-p:** cut the unlikely tail first, keeping either the k best tokens or the smallest set adding up to p.
@@ -297,6 +319,7 @@ python3 -c "import numpy as np; from attention import attention, causal_mask; Q=
 **Lab:** `shopassist/lab/sampler.py`, with greedy, temperature, top-k, top-p and seeded sampling.
 
 **Run it:** send each call three times and compare.
+
 ```
 curl -s -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"message":"Describe a delivery van in one sentence.","options":{"temperature":0,"seed":42}}'
 # expect: the same reply every time, plus "options":{"temperature":0,"seed":42}
@@ -309,15 +332,16 @@ curl -s -i -X POST localhost:3000/chat -H 'content-type: application/json' -d '{
 ```
 
 **Day by day**
-| Day | Activity |
-| --- | --- |
-| Mon | Read the concept |
-| Tue | `options` on `/chat`, validated and passed to Ollama |
-| Wed | Maths: expected value and seeded randomness |
-| Thu | Echo options; `npm run verify -- v0.5` (runs v0.1 to v0.5) |
-| Fri | Quiz: greedy vs sampling, top-k vs top-p, what hallucination is |
+
+| Day | Activity                                                                                       |
+| --- | ---------------------------------------------------------------------------------------------- |
+| Mon | Read the concept                                                                               |
+| Tue | `options` on `/chat`, validated and passed to Ollama                                       |
+| Wed | Maths: expected value and seeded randomness                                                    |
+| Thu | Echo options; `npm run verify -- v0.5` (runs v0.1 to v0.5)                                   |
+| Fri | Quiz: greedy vs sampling, top-k vs top-p, what hallucination is                                |
 | Sat | Lab `sampler.py`; run 5 golden questions at temperature 0 and 1.5 and record made-up answers |
-| Sun | Reflection; tag `v0.5`; book the gate oral |
+| Sun | Reflection; tag `v0.5`; book the gate oral                                                   |
 
 **Done when:** tests pass and you can predict what temperature 0 and 1.5 will do to a reply.
 
@@ -327,19 +351,20 @@ curl -s -i -X POST localhost:3000/chat -H 'content-type: application/json' -d '{
 
 ## Maths track (Wednesdays): from 2/5 to 3/5
 
-| Week | Topic | Drill |
-| --- | --- | --- |
-| 1 | Vectors | Add, scale and measure the length of 2-D and 3-D vectors by hand |
-| 2 | Logs and probability | Why models use log-probabilities; turn probabilities into logs and back |
-| 3 | Dot product | Cosine by hand for three pairs of 3-number vectors |
-| 4 | Matrices and softmax | Multiply a 2×3 by a 3×2 matrix; softmax three numbers by hand |
-| 5 | Sampling | Expected value; why a seed repeats a random draw |
+| Week | Topic                | Drill                                                                   |
+| ---- | -------------------- | ----------------------------------------------------------------------- |
+| 1    | Vectors              | Add, scale and measure the length of 2-D and 3-D vectors by hand        |
+| 2    | Logs and probability | Why models use log-probabilities; turn probabilities into logs and back |
+| 3    | Dot product          | Cosine by hand for three pairs of 3-number vectors                      |
+| 4    | Matrices and softmax | Multiply a 2×3 by a 3×2 matrix; softmax three numbers by hand         |
+| 5    | Sampling             | Expected value; why a seed repeats a random draw                        |
 
 Suggested: 3Blue1Brown, "Essence of linear algebra", chapters 1 to 4 and 9.
 
 ## Phase 1 gate
 
 You move to Phase 2 only when:
+
 - all tests up to v0.5 pass, and every review gap is closed,
 - you pass a 20-minute oral exam with no notes: walk "Where is my parcel?" from text to tokens, embeddings, attention and a sampled reply, predict what temperature 0 and 1.5 do, and explain in two sentences why the model doesn't search,
 - your ratings reach **LLM internals 3/5** (from 1) and **maths 3/5** (from 2).

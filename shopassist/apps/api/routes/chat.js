@@ -4,13 +4,14 @@ var router = express.Router();
 /* GET users listing. */
 router.get('/', function (req, res, next) {
   res.json({
-
+    "message": "Hello, Good Morning"
   });
 });
 /* POST users listing. */
 router.post('/', function (req, res, next) {
+  var message = req.body.message;
   res.json(
-    { message: 'Say hello in five words or fewer.' }
+    { "reply": message, "model": "qwen2.5:3b" }
   );
 });
 

@@ -25,13 +25,13 @@ Environment variables: `SHOPASSIST_URL` (your service), `LAB_DIR` (your lab fold
 
 ## Contracts per step
 
-| Step | Service contract | Lab file |
-| --- | --- | --- |
-| v0.1 | `GET /health` -> `{status:"ok"}`; `POST /chat {message}` -> `{reply, model}`; bad input -> 400 `{error}` | none |
-| v0.2 | `/chat` also returns `usage {promptTokens, completionTokens, totalTokens}` and `latencyMs` | `lab/bpe.py` |
-| v0.3 | `POST /embed {text}` -> `{embedding, dimensions}`; `GET /similar?productId&k` -> `{results:[{id, score}]}`, 404 if unknown | `lab/vectors.py` |
-| v0.4 | no service change | `lab/attention.py` |
-| v0.5 | `/chat` accepts `options {temperature 0-2, topP (0,1], topK >=1, seed}`, echoes them as `options`; bad values -> 400 | `lab/sampler.py` |
+| Step | Service contract                                                                                                                   | Lab file             |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| v0.1 | `GET /health` -> `{status:"ok"}`; `POST /chat {message}` -> `{reply, model}`; bad input -> 400 `{error}`                 | none                 |
+| v0.2 | `/chat` also returns `usage {promptTokens, completionTokens, totalTokens}` and `latencyMs`                                   | `lab/bpe.py`       |
+| v0.3 | `POST /embed {text}` -> `{embedding, dimensions}`; `GET /similar?productId&k` -> `{results:[{id, score}]}`, 404 if unknown | `lab/vectors.py`   |
+| v0.4 | no service change                                                                                                                  | `lab/attention.py` |
+| v0.5 | `/chat` accepts `options {temperature 0-2, topP (0,1], topK >=1, seed}`, echoes them as `options`; bad values -> 400         | `lab/sampler.py`   |
 
 Each test file's header explains the exact API it expects. Model replies vary, so a flaky
 LLM-dependent test is worth a second run before you debug; if it still fails, that is a finding.

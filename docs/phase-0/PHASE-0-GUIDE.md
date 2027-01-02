@@ -32,7 +32,7 @@ Phase 0 gets your workbench ready and records where you start, so every later im
 
 ## Task 1: environment (Monday)
 
-Follow `GETTING-STARTED.md` §1. Done when `node -v`, `python3 --version`, `ollama list` (showing `qwen2.5:3b` and `bge-m3`), `docker --version` and `git tag` (showing `v0.0-start`) all work.
+Follow `GETTING-STARTED.md` §1. Done when `node -v`, `python3 --version`, `ollama list` (showing `qwen2.5-coder:0.5b` and `bge-m3`), `docker --version` and `git tag` (showing `v0.0-start`) all work.
 
 ## Task 2: golden set (Wednesday and Saturday)
 

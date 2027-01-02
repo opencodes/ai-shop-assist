@@ -55,12 +55,12 @@ First-time setup (Node, Python, Ollama, models) is in `GETTING-STARTED.md` at th
 
 ### Models to install (once)
 
-| Model          | Used from | Install                    | What it does                                 |
-| -------------- | --------- | -------------------------- | -------------------------------------------- |
-| `qwen2.5:3b` | v0.1      | `ollama pull qwen2.5:3b` | Chat model that writes the replies           |
-| `bge-m3`     | v0.3      | `ollama pull bge-m3`     | Embedding model that turns text into vectors |
+| Model                  | Used from | Install                            | What it does                                 |
+| ---------------------- | --------- | ---------------------------------- | -------------------------------------------- |
+| `qwen2.5-coder:0.5b` | v0.1      | `ollama pull qwen2.5-coder:0.5b` | Chat model that writes the replies           |
+| `bge-m3`             | v0.3      | `ollama pull bge-m3`             | Embedding model that turns text into vectors |
 
-Check with `ollama list`. If you already use another small Qwen, that's fine: put its exact name in `CHAT_MODEL`.
+Check with `ollama list`. Use `qwen2.5-coder:0.5b` as `CHAT_MODEL`.
 
 ### The two Ollama APIs your service calls
 
@@ -70,7 +70,7 @@ Try these by hand first, so you know exactly what your code must send and read.
 
 ```
 curl -s http://localhost:11434/api/chat -d '{
-  "model": "qwen2.5:3b",
+  "model": "qwen2.5-coder:0.5b",
   "messages": [{ "role": "user", "content": "Where is my parcel?" }],
   "stream": false
 }'
@@ -79,7 +79,7 @@ curl -s http://localhost:11434/api/chat -d '{
 Response (the fields you need):
 
 ```
-{ "model": "qwen2.5:3b",
+{ "model": "qwen2.5-coder:0.5b",
   "message": { "role": "assistant", "content": "..." },   <- your reply (v0.1)
   "prompt_eval_count": 31,                                <- prompt tokens (v0.2)
   "eval_count": 54,                                       <- reply tokens (v0.2)
@@ -109,11 +109,8 @@ ollama serve                 # skip if the Ollama app is already running in the 
 ```
 cd ~/codebase/ai_learning/shopassist/apps/api
 npm install
-export OLLAMA_URL=http://localhost:11434
-export CHAT_MODEL=qwen2.5:3b
-export EMBED_MODEL=bge-m3                                                        # from v0.3
-export CATALOGUE_PATH=../../shopassist-phase1-tests/fixtures/catalogue.json     # from v0.3
-npm run dev                  # the script you define in v0.1, e.g. "tsx watch src/server.ts"
+cp .env.example .env
+npm run dev
 ```
 
 You choose the variable names and the `dev` script in v0.1. Write them in `apps/api/README.md` so the review can run your app the same way.
@@ -163,7 +160,7 @@ curl -s localhost:3000/health
 # expect: {"status":"ok"}
 
 curl -s -X POST localhost:3000/chat -H 'content-type: application/json' -d '{"message":"What is 7 + 5? Reply with the number only."}'
-# expect: {"reply":"12","model":"qwen2.5:3b"}
+# expect: {"reply":"12","model":"qwen2.5-coder:0.5b"}
 
 curl -s -i -X POST localhost:3000/chat -H 'content-type: application/json' -d '{}'
 # expect: HTTP 400 and {"error":"..."}

@@ -11,7 +11,7 @@ router.get('/', function (req, res, next) {
 router.post('/', function (req, res, next) {
   var message = req.body.message;
   res.json(
-    { "reply": message, "model": "qwen2.5:3b" }
+    { "reply": message, "model": "qwen2.5-coder:0.5b" }
   );
 });
 

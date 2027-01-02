@@ -33,7 +33,7 @@ Build the smallest possible ShopAssist: one Node/TypeScript service with one cha
 
 ```
 POST /chat   { "message": "What is 7 + 5? Reply with the number only." }
-200          { "reply": "12", "model": "qwen2.5:3b" }
+200          { "reply": "12", "model": "qwen2.5-coder:0.5b" }
 
 POST /chat   { }
 400          { "error": "message is required" }
